@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JyotishGram - Ancient Vedic Astrology</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,body {
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(180deg, #fdf8f3 0%, #f8f0e8 50%, #f5ebe0 100%);
+      color: #333;
+      min-height: 100%;
+    }
+  
+.hero { display: flex; align-items: center; justify-content: space-between; margin-top: -10px; padding: 60px 40px; background-image: url("https://www.jyotishgram.com/wp-content/uploads/2025/12/top-banner-1-2-300x106.webp"); background-size: cover; background-position: center center; background-repeat: no-repeat; width: 99.5vw; margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%); position: relative; }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 60%;
+      height: 100%;
+      background: radial-gradient(ellipse at top right, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+    }
+
+    .hero-content {
+      max-width: 600px;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 600;
+      color: #1a1a2e;
+      line-height: 1.2;
+
+      margin-bottom: 16px;
+    }
+    .hero h6 {
+      
+      color: #b3b3b3;
+      
+    }
+    .hero p {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .btn-hero-outline {
+      padding: 14px 24px;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #f3e36f 0%, #f4e806 100%);
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.3s;
+    }
+
+    .btn-hero-primary {
+      padding: 14px 24px;
+      background: linear-gradient(135deg, #9333ea 0%, #7c3aed 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.3s;
+    }
+
+    .btn-hero-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+    }
+
+    .trust-badges {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .trust-badges span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-image {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-image img {
+      width: 750px;
+      height: auto;
+      border-radius: 20px;
+    }
+
+    .astrologer-illustration {
+      width: 450px;
+      height: 400px;
+      background: linear-gradient(135deg, #f5e6d3 0%, #a67c52 100%);
+      
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .astrologer-illustration::before {
+      content: '🔮';
+      font-size: 120px;
+      opacity: 0.8;
+    }
+
+    /* What Are You Looking For */
+    .looking-for {
+      padding: 60px 80px;
+      background: linear-gradient(180deg, #fdf8f3 0%, #f8f0e8 100%);
+    }
+
+    .looking-for h2 {
+      font-size: 30px;
+      font-weight: 500;
+      color: #1a1a2e;
+      margin-bottom: 40px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 24px;
+    }
+
+    .category-card {
+      background: linear-gradient(180deg, #fff 0%, #faf7f4 100%);
+      border-radius: 16px;
+      padding: 24px 16px;
+      height: 200px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .category-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 16px;
+      
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    .category-card h3 {
+      font-size: 14px;
+      margin-top: -100px;
+      font-weight: 600;
+      color: #1a1a2e;
+      line-height: 1.4;
+    }
+
+ .zodiac-section {
+      background: #fbf0e0;
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    .zodiac-icon {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 15px;
+
+      /* LIGHT ORANGE */
+      filter: brightness(0) saturate(100%) invert(62%) sepia(90%) saturate(500%)
+        hue-rotate(5deg) brightness(102%) contrast(95%);
+
+      transition: transform 0.3s ease;
+    }
+
+    .zodiac-subtitle {
+      letter-spacing: 2px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .zodiac-title {
+      font-size: 40px;
+      margin: 10px 0 50px;
+      color: black;
+    }
+  
+    .zodiac-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 35px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .zodiac-card {
+      background: #fbf0e0;
+      border-radius: 18px;
+      padding: 30px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .zodiac-card img {
+      width: 70px;
+      height: 70px;
+      filter: brightness(0) saturate(100%) sepia(1) hue-rotate(5deg) saturate(6);
+      margin-bottom: 15px;
+    }
+
+    .zodiac-card h3 {
+      color: black;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .zodiac-card p {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .zodiac-card:hover {
+      background: #fbf0e0;
+      transform: translateY(-12px) scale(1.05);
+      box-shadow: 0 18px 35px rgba(255, 165, 0, 0.45);
+    }
+
+    /* Optional icon animation */
+    .zodiac-card:hover .zodiac-icon {
+      transform: scale(1.15) rotate(-4deg);
+    }
+    /* Mobile */
+    @media (max-width: 768px) {
+      .zodiac-title {
+        font-size: 26px;
+      }
+    }
+    
+
+/* =====EMPOWERING SECTION ===== */
+.jyotish-section{
+  padding:90px 20px;
+  text-align:center;
+  margin-top: -100px;
+  position:relative;
+  overflow:hidden;
+}
+
+.jyotish-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle, rgba(212,175,55,0.15) 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:.35;
+}
+
+/* ===== HEADER ===== */
+.jyotish-header{
+  max-width:850px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+
+.jyotish-header h1{
+  font-size:42px;
+  color:black;
+  margin-bottom:18px;
+}
+
+.jyotish-header p{
+  font-size:17px;
+  line-height:1.8;
+  color:black;
+}
+
+/* ===== CARDS GRID ===== */
+.jyotish-grid{
+  max-width:1200px;
+  margin:70px auto 0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:28px;
+  position:relative;
+  z-index:1;
+}
+
+/* ===== CARD ===== */
+.jyotish-card{
+  background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65));
+  border:1px solid rgba(212,175,55,.4);
+  border-radius:15px;
+  padding:15px 15px;
+  box-shadow:0 20px 45px rgba(0,0,0,.08);
+  transition:all .45s ease;
+  backdrop-filter:blur(6px);
+  position:relative;
+}
+
+.jyotish-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:26px;
+  background:linear-gradient(135deg, transparent, rgba(212,175,55,.25), transparent);
+  opacity:0;
+  transition:.4s;
+}
+
+.jyotish-card:hover{
+  transform:translateY(-14px) scale(1.02);
+  box-shadow:0 30px 70px rgba(212,175,55,.35);
+}
+
+.jyotish-card:hover::after{
+  opacity:1;
+}
+
+/* ===== ICON ===== */
+.jyotish-icon{
+  width:78px;
+  height:78px;
+  margin:0 auto 20px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  color:var(--gold);
+  background:radial-gradient(circle, #fff7d6, #f2ddb0);
+  box-shadow:0 0 25px rgba(212,175,55,.55);
+  animation:float 4s ease-in-out infinite;
+}
+
+/* ===== TEXT ===== */
+.jyotish-card h3{
+  font-size:22px;
+  color:black;
+  margin-bottom:14px;
+}
+
+.jyotish-card p{
+  font-size:15px;
+  line-height:1.7;
+  color:black;
+}
+
+/* ===== FLOAT ANIMATION ===== */
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .jyotish-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+  .jyotish-grid{grid-template-columns:1fr}
+  .jyotish-header h1{font-size:34px}
+}
+	  /* ===== KEYPOINT SECTION ===== */
+.astro-section {
+background:radial-gradient(circle at top, #fff9f0, #f4e6d3);
+  padding: 90px 20px;
+}
+
+/* ===== HEADER ===== */
+.astro-header {
+  max-width: 900px;
+  margin: 0 auto 60px;
+  background: linear-gradient(180deg, #fdf8f3 0%, #f8f0e8 100%);
+  text-align: center;
+}
+
+.astro-header h2 {
+  font-size: 42px;
+  color: black;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.astro-header p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #020202;
+}
+
+/* ===== GRID (2 PER ROW – FULL WIDTH) ===== */
+.astro-points {
+  max-width: 1200px; /* increased width */
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: -50px;
+}
+
+/* ===== POINT CARD (SHORTER & WIDER) ===== */
+.astro-point {
+  display: flex;
+  align-items: center;
+  gap: 15px 10px;
+  padding: 8px 24px;  
+  min-height: 90px; 
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow */
+.astro-point::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,0.45), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+/* ===== ICON (UNCHANGED SIZE) ===== */
+.icon-wrap {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffd77a, #f9e7c2);
+  border: 3px solid #d19b2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #3b8f1e;
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.6);
+}
+
+/* ===== TEXT (MORE COMPACT) ===== */
+.point-text h3 {
+  font-size: 17px;
+  margin-bottom: 4px;
+  color: black;
+  font-weight: 600;
+}
+
+.point-text p {
+  font-size: 14px;
+  color: black;
+  line-height: 1.4;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .astro-points {
+    grid-template-columns: 1fr;
+  }
+
+  .astro-point {
+    padding: 16px 26px;
+  }
+}
+
+.astrologer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.astrologer-card {
+  background: #fffaf3;
+  border-radius: 20px;
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.top-astrologers-heading {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 600;
+  margin: 10px auto 30px;
+  color: #2b2b2b;
+}
+
+
+/* Mobile */
+@media (max-width: 767px) {
+  .astrologer-card {
+    width: 100%;
+  }
+}
+
+.astro-card {
+  background: #fffaf4;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.astro-card h3 {
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.astro-speciality {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 14px;
+}
+
+.astro-image {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.astro-image img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.online-dot {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 14px;
+  height: 14px;
+  background: #2ecc71;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.astro-meta {
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.astro-lang {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+.astro-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn {
+  background: #6a2ccf;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background: #5421a8;
+}
+
+@media (max-width: 767px) {
+  .astrologer-grid {
+    grid-template-columns: 1fr;
+    padding: 0 16px;   /* equal space left & right */
+  }
+
+  .astrologer-card {
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 768px) {
+  .categories,
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* FORCE single astrologer card on mobile */
+@media (max-width: 767px) {
+  .astrologer-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+    padding: 0 16px; /* fills right side nicely */
+  }
+
+  .astrologer-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto;
+  }
+}
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .categories,
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 12px 20px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        flex-direction: column;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .trust-badges {
+        justify-content: center;
+      }
+
+      .astrologer-illustration {
+        width: 300px;
+        height: 280px;
+        margin-top: 40px;
+      }
+
+      .looking-for,
+      .astrologers,
+      .services {
+        padding: 40px 20px;
+      }
+
+      .panchang,
+      .nakshatra {
+        margin: 20px;
+        padding: 20px;
+      }
+
+      .panchang-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nakshatra {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .filters {
+        flex-wrap: wrap;
+      }
+    }
+	  
+	  /* ===== FESTIVAL SECTION ===== */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+}
+.container h1{
+  font-size: 30px;
+}
+	  .container h6{
+  font-size: 12px;
+  margin-left: 1000px;
+  margin-top: -50px;
+  white-space: nowrap;
+}
+.month-title {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  color: #222;
+}
+	.festival-section {
+  background: #fbf4ec;
+  padding: 0px 0 60px;
+}
+
+.festival-container {
+  max-width: 1200px;
+  margin: -60px auto;
+  padding: 0 20px; 
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+  
+	  .festival-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.view-all-link {
+  font-size: 14px;
+  color: black;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .festival-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+.event-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: -20px;
+}
+
+.event-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+  transition: transform .3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+}
+
+.event-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.card-info {
+  display: flex;
+  gap: -1px;
+  padding: 1px;
+  align-items: center;
+}
+.date-box {
+  min-width: 48px;
+  text-align: center;
+  display: flex;          /* ADD */
+  flex-direction: column; /* ADD */
+  align-items: center;    /* ADD */
+  line-height: 1.1;
+}
+
+.date-box .day {
+  font-size: 12px;
+  font-weight: 600;
+  color: #777;
+  margin-bottom: 2px;
+}
+
+.date-box .num {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+}
+
+.card-info h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+}
+
+.card-info p {
+  font-size: 12px;
+  color: #777;
+  margin-top: 4px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .event-card img {
+    height: 200px;
+  }
+}	  
+	  /* ===============================
+   BLOG HIGHLIGHTS STYLES
+================================*/
+.astrology-heading {
+  font-size: 40px;
+  font-weight: 600;
+  text-align: center;
+   margin: 30px auto -35px;
+  max-width: 1200px;
+  padding: 0 20px;
+  line-height: 1.3;
+  color: #2b2b2b;
+}
+.view-all-wrapper {
+  max-width: 1200px;
+  margin: 10px auto 0;
+  padding: 0 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.view-all-blogs {
+  font-size: 14px;
+  font-weight: 600;
+  color: black;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.view-all-blogs:hover {
+  color: #9c6a14;
+  text-decoration: underline;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .astrology-heading {
+    font-size: 26px;
+    margin: 30px auto 25px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .astrology-heading {
+    font-size: 22px;
+    margin: 25px auto 20px;
+    padding: 0 15px;
+    text-align: center;
+  }
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 50px; /* ⬅ increased from 15px */
+  justify-content: center;
+  padding: 0 120px;
+}
+
+.blog-card {
+  background: #fff;
+  max-width: 420px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  background: #fff;
+  width: 380px;
+}
+
+.blog-card img {
+  width: 100%;
+  height: 200px;
+	content-visibility: auto;
+  object-fit: cover;
+}
+
+.blog-content {
+  padding: 15px;
+}
+
+.blog-content h3 {
+  font-size: 18px;
+}
+
+.blog-content a {
+  color: #c89b3c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 1200px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, 380px);
+    gap: 30px;
+    padding: 0 40px;
+  }
+}
+@media (max-width: 768px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0 16px;
+  }
+
+  .blog-card {
+    width: 100%;
+  }
+}
+	  
+/* REVIEW SECTION*/	  
+	  .reviews-section {
+  background: #fff7ec;
+  font-family: 'Playfair Display', serif;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 34px;
+  font-weight: 600;
+  color: #2b2b2b;
+}
+
+.section-subtitle {
+  color: #7a6a55;
+  margin-top: 8px;
+}
+
+.review-carousel {
+  margin-top: 50px;
+  overflow: hidden;
+  position: relative;
+}
+
+.review-track {
+  display: flex;
+  transition: transform 0.8s ease-in-out;
+}
+
+.review-card {
+  min-width: 100%;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.review-text {
+  font-size: 20px;
+  color: #3d3d3d;
+  font-style: italic;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.review-user {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.review-user img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid #c8a44d;
+}
+
+.review-user h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #2b2b2b;
+}
+
+.review-user span {
+  font-size: 13px;
+  color: #8a7b65;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .review-text {
+    font-size: 17px;
+  }
+}
+
+	  
+  </style>
+</head>
+<body>
+  
+<!--HERO SECTION--->
+ <section class="hero">
+  <div class="hero-content">
+    <h1>Ancient Vedic Astrology.<br>Personalized for Your Life.</h1>
+    <h6>-------------------------------------------------------------------------</h6>
+    <p>Accurate Predictions for Love, Career, Health & Destiny</p>
+
+    <div class="hero-buttons">
+  <a 
+    href="https://play.google.com/store/apps/details?id=com.jyotishgram&hl=en_IN&utm_source=JG_blog"
+    class="btn-hero-primary"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Talk to astrologer
+  </a>
+</div>
+
+    <div class="trust-badges">
+      <span>━━ Trusted by Thousands</span>
+      <span>⭐ 100% Private & Secure</span>
+    </div>
+  </div>
+</section>
+
+
+  <!-- What Are You Looking For -->
+  <section class="looking-for">
+    <h2>What Are You Looking For?</h2>
+    <div class="categories">
+      <div class="category-card">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/12/Screenshot-2025-12-20-141358-300x221.png" alt="">
+        <div class="category-icon"></div>
+        <h3 >Today's<br>Horoscope</h3>
+      </div>
+      <div class="category-card">
+        <img src="https://www.jyotishgram.com/wp-content/uploads/2025/12/Screenshot-2025-12-19-135357.png" alt="">
+        <div class="category-icon"></div>
+        <h3 style="margin-bottom: -30px;">Birth Chart<br>/ Kundli</h3>
+      </div>
+      <div class="category-card">
+        <img src="https://www.jyotishgram.com/wp-content/uploads/2025/12/Screenshot-2025-12-20-141406-300x194.png" alt="">
+        <div class="category-icon"></div>
+        <h3>Love &<br>Relationship</h3>
+      </div>
+      <div class="category-card">
+        <img src="https://www.jyotishgram.com/wp-content/uploads/2025/12/Screenshot-2025-12-20-141347-300x198.png" alt="">
+        <div class="category-icon"></div>
+        <h3>Career<br>& Money</h3>
+      </div>
+      <div class="category-card">
+        <img src="https://www.jyotishgram.com/wp-content/uploads/2025/12/Screenshot-2025-12-20-141358-300x221.png" alt="">
+        <div class="category-icon"></div>
+        <h3>Tarot<br>Reading</h3>
+      </div>
+      <div class="category-card">
+      <img src="https://www.jyotishgram.com/wp-content/uploads/2025/12/Screenshot-2025-12-19-135440.png" alt="">
+        <div class="category-icon"></div>
+        <h3>Numerology</h3>
+      </div>
+    </div>
+  </section>
+	
+	<section class="zodiac-section">
+      <p class="zodiac-subtitle">CHOOSE YOUR ZODIAC SIGN</p>
+      <h2 class="zodiac-title">12 Signs. 12 Journeys. One Universe</h2>
+
+      <div class="zodiac-grid">
+        <!-- Aries -->
+        <div class="zodiac-card" data-link="/aries">
+          <img
+            src="https://www.jyotishgram.com/wp-content/uploads/2025/07/Adobe-Express-file-1.png"
+            class="zodiac-icon"
+            alt="Aries"
+          />
+          <h3>Aries</h3>
+          <p>Mar 21 - Apr 19</p>
+        </div>
+
+        <div class="zodiac-card" data-link="/zodiac/taurus">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/IMG_7384-1.png" alt="Taurus" />
+          <h3>Taurus</h3>
+          <p>Apr 20 - May 20</p>
+        </div>
+
+        <div class="zodiac-card" data-link="/zodiac/gemini">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/Adobe-Express-file-3.png" alt="Gemini" />
+          <h3>Gemini</h3>
+          <p>May 21 - Jun 21</p>
+        </div>
+
+        <div class="zodiac-card" data-link="/zodiac/cancer">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/Adobe-Express-file-4.png" alt="Cancer" />
+          <h3>Cancer</h3>
+          <p>Jun 22 - Jul 22</p>
+        </div>
+
+        <div class="zodiac-card" data-link="/zodiac/leo">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/Adobe-Express-file-5.png" alt="Leo" />
+          <h3>Leo</h3>
+          <p>Jul 23 - Aug 22</p>
+        </div>
+
+        <div class="zodiac-card" data-link="/zodiac/virgo">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/Adobe-Express-file-6.png" alt="Virgo" />
+          <h3>Virgo</h3>
+          <p>Aug 23 - Sept 22</p>
+        </div>
+
+        <div class="zodiac-card" data-link="/zodiac/libra">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/Adobe-Express-file-7.png" alt="Libra" />
+          <h3>Libra</h3>
+          <p>Sept 23 - Oct 23</p>
+        </div>
+
+        <div class="zodiac-card" data-link="/zodiac/scorpio">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/Adobe-Express-file-8.png" alt="Scorpio" />
+          <h3>Scorpio</h3>
+          <p>Oct 24 - Nov 22</p>
+        </div>
+
+        <div class="zodiac-card" data-link="/zodiac/sagittarius">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/Adobe-Express-file-9.png" alt="Sagittarius" />
+          <h3>Sagittarius</h3>
+          <p>Nov 23 - Dec 21</p>
+        </div>
+
+        <div class="zodiac-card" data-link="/zodiac/capricorn">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/Adobe-Express-file-10.png" alt="Capricorn" />
+          <h3>Capricorn</h3>
+          <p>Dec 22 - Jan 19</p>
+        </div>
+
+        <div class="zodiac-card" data-link="/zodiac/aquarius">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/Adobe-Express-file-11.png" alt="Aquarius" />
+          <h3>Aquarius</h3>
+          <p>Jan 20 - Feb 18</p>
+        </div>
+
+        <div class="zodiac-card" data-link="/zodiac/pisces">
+          <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/Adobe-Express-file-12.png" alt="Pisces" />
+          <h3>Pisces</h3>
+          <p>Feb 19 - Mar 20</p>
+        </div>
+      </div>
+    </section>
+  <!-- HEADER -->
+	<section>
+  <div class="astro-header">
+    <h2>Astrology: More Than Stars</h2>
+    <p>
+      At JyotishGram, we believe astrology is constantly communicating through the
+      movement of planets, the alignment of stars, and the rhythms of time.
+      Astrology is not myth; it is the ancient science of decoding this divine language.
+    </p>
+  </div>
+
+  <!-- KEY POINTS -->
+  <div class="astro-points">
+
+    <div class="astro-point">
+      <div class="icon-wrap">
+        ✔
+      </div>
+      <div class="point-text">
+        <h3>Trusted by 5000+ Clients</h3>
+        <p>Serving happy and satisfied clients worldwide</p>
+      </div>
+    </div>
+
+    <div class="astro-point">
+      <div class="icon-wrap">
+        ✔
+      </div>
+      <div class="point-text">
+        <h3>6500+ Hours of Chat</h3>
+        <p>Providing insightful guidance in live chat sessions</p>
+      </div>
+    </div>
+
+    <div class="astro-point">
+      <div class="icon-wrap">
+        ✔
+      </div>
+      <div class="point-text">
+        <h3>5+ Years of Experience</h3>
+        <p>Deep expertise in the art of Vedic astrology</p>
+      </div>
+    </div>
+
+    <div class="astro-point">
+      <div class="icon-wrap">
+        ✔
+      </div>
+      <div class="point-text">
+        <h3>120+ Qualified Astrologers</h3>
+        <p>Expert astrologers with proven track records</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+	<br>
+	<br>
+	
+	
+ 
+	<section class="jyotish-section">
+
+  <div class="jyotish-header">
+    <h1>Empowering Your Inner Journey</h1>
+    <p>
+      At JyotishGram, we believe astrology is more than predictions — it’s a tool for
+      self-discovery, awareness, and self-empowerment. Whether you're at a crossroads
+      in life, feeling stuck, or seeking clarity, the ancient wisdom of the stars can
+      help you realign with your true purpose.
+    </p>
+  </div>
+
+  <div class="jyotish-grid">
+
+    <div class="jyotish-card">
+      <div class="jyotish-icon">🏆</div>
+      <h3>90% Accurate Reading</h3>
+      <p>
+        Because your future deserves more than guesses — it deserves JyotishGram.
+        Experience clarity backed by precision.
+      </p>
+    </div>
+
+    <div class="jyotish-card">
+      <div class="jyotish-icon">🪐</div>
+      <h3>Personalized Reading</h3>
+      <p>
+        No two lives are alike. Get astrology insights based on your exact birth
+        details, blending Vedic wisdom with real-time planetary movements.
+      </p>
+    </div>
+
+    <div class="jyotish-card">
+      <div class="jyotish-icon">🛡️</div>
+      <h3>Safe Confidential Data</h3>
+      <p>
+        Your personal and birth information is fully encrypted and never shared.
+        Every reading stays strictly private.
+      </p>
+    </div>
+
+    <div class="jyotish-card">
+      <div class="jyotish-icon">🎧</div>
+      <h3>24/7 Premium Support</h3>
+      <p>
+        Have questions or need guidance? Our dedicated support team is available
+        anytime — day or night.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!--FESTIVAL ---->
+<section class="festival-section">
+  <div class="festival-container">
+
+    <div class="festival-header">
+      <h1 class="month-title">Upcoming Festival</h1>
+      <a href="/" class="view-all-link">View all festival →</a>
+    </div>
+
+    <!-- ✅ MOVE card-grid HERE -->
+    <div class="card-grid">
+
+      <a href="" class="event-card-link">
+        <div class="event-card">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.GgQ3BwiKasQXVZnZei5k-gHaHa?pid=Api&P=0&h=180" alt="">
+          <div class="card-info">
+            <div class="date-box">
+              <span class="day">FRI</span>
+              <span class="num">01</span>
+            </div>
+            <div>
+              <h4>New Year 2021</h4>
+              <p>1st January 2021, Friday</p>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- repeat cards -->
+       <a href="" class="event-card-link">
+        <div class="event-card">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.GgQ3BwiKasQXVZnZei5k-gHaHa?pid=Api&P=0&h=180" alt="">
+          <div class="card-info">
+            <div class="date-box">
+              <span class="day">FRI</span>
+              <span class="num">01</span>
+            </div>
+            <div>
+              <h4>New Year 2021</h4>
+              <p>1st January 2021, Friday</p>
+            </div>
+          </div>
+        </div>
+      </a>
+      <a href="" class="event-card-link">
+        <div class="event-card">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.GgQ3BwiKasQXVZnZei5k-gHaHa?pid=Api&P=0&h=180" alt="">
+          <div class="card-info">
+            <div class="date-box">
+              <span class="day">FRI</span>
+              <span class="num">01</span>
+            </div>
+            <div>
+              <h4>New Year 2021</h4>
+              <p>1st January 2021, Friday</p>
+            </div>
+          </div>
+        </div>
+      </a>
+      <a href="" class="event-card-link">
+        <div class="event-card">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.GgQ3BwiKasQXVZnZei5k-gHaHa?pid=Api&P=0&h=180" alt="">
+          <div class="card-info">
+            <div class="date-box">
+              <span class="day">FRI</span>
+              <span class="num">01</span>
+            </div>
+            <div>
+              <h4>New Year 2021</h4>
+              <p>1st January 2021, Friday</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</section>
+	
+
+<!--REVIEW SECTION-->
+	<section class="reviews-section">
+  <h2 class="section-title">What Our Customers Say</h2>
+  <p class="section-subtitle">Real experiences from people who trust Jyotishgram</p>
+
+  <div class="review-carousel">
+    <div class="review-track">
+
+      <div class="review-card active">
+        <p class="review-text">
+         I was struggling with relationship issues for over a year. JyotishGram gave me astrological guidance that helped reconnect me with my partner. I’m so grateful!
+        </p>
+        <div class="review-user">
+          <img src="https://i.pravatar.cc/80?img=12" alt="">
+          <div>
+            <h4>Ananya Sharma</h4>
+            <span>Delhi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-text">
+        I was struggling with relationship issues for over a year. JyotishGram gave me astrological guidance that helped reconnect me with my partner. I’m so grateful!
+        </p>
+        <div class="review-user">
+          <img src="https://i.pravatar.cc/80?img=32" alt="">
+          <div>
+            <h4>Rohit Mehta</h4>
+            <span>Mumbai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-text">
+          I was struggling with relationship issues for over a year. JyotishGram gave me astrological guidance that helped reconnect me with my partner. I’m so grateful!
+        </p>
+        <div class="review-user">
+          <img src="https://i.pravatar.cc/80?img=45" alt="">
+          <div>
+            <h4>Pooja Verma</h4>
+            <span>Bangalore</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section>
+<h2 class="top-astrologers-heading">Top Astrologers</h2>
+<div class="astrologer-grid">
+
+  <div class="astro-card">
+    <h3>Astro Kamini Ch</h3>
+    <p class="astro-speciality">Vedic Astrologer</p>
+
+    <div class="astro-image">
+      <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/2fce49d1-a142-4d89-b744-9b4d70c0b752-1.png" alt="Astro Kamini Ch..">
+      <span class="online-dot"></span>
+    </div>
+
+    <div class="astro-meta">
+      ⭐ <strong>4.8</strong> &nbsp; 🗓️ 21 Years
+    </div>
+
+    <div class="astro-lang">Hindi, English, Marathi +1</div>
+
+    <div class="astro-actions">
+      <button class="btn">Chat now</button>
+    </div>
+  </div>
+
+  <div class="astro-card">
+    <h3>Astro Sridevi</h3>
+    <p class="astro-speciality">Tarot Reading</p>
+
+    <div class="astro-image">
+      <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/2fce49d1-a142-4d89-b744-9b4d70c0b752-1.png" alt="Acharya Ruby">
+      <span class="online-dot"></span>
+    </div>
+
+    <div class="astro-meta">
+      ⭐ <strong>4.9</strong> &nbsp; 🗓️ 15Years
+    </div>
+
+    <div class="astro-lang">Hindi, English, Marwari</div>
+
+    <div class="astro-actions">
+      <button class="btn">Free chat</button>
+    </div>
+  </div>
+
+  <div class="astro-card">
+    <h3>Astro Madhulata</h3>
+    <p class="astro-speciality">Vedic Astrology</p>
+
+    <div class="astro-image">
+      <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/2fce49d1-a142-4d89-b744-9b4d70c0b752-1.png" alt="Acharya Siddhlakshmi">
+      <span class="online-dot"></span>
+    </div>
+
+    <div class="astro-meta">
+      ⭐ <strong>4.9</strong> &nbsp; 🗓️ 10 Years
+    </div>
+
+    <div class="astro-lang">Hindi, English, Gujarati</div>
+
+    <div class="astro-actions">
+      <button class="btn">Chat now</button>
+    </div>
+  </div>
+
+
+  <div class="astro-card">
+    <h3>Acharya Krishna..</h3>
+    <p class="astro-speciality">Vedic Astrology</p>
+
+    <div class="astro-image">
+      <img src="https://www.jyotishgram.com/wp-content/uploads/2025/07/2fce49d1-a142-4d89-b744-9b4d70c0b752-1.png" alt="Acharya Kedar">
+      <span class="online-dot"></span>
+    </div>
+
+    <div class="astro-meta">
+      ⭐ <strong>4.5</strong> &nbsp; 🗓️ 12 Years
+    </div>
+
+    <div class="astro-lang">Hindi, English, Gujarati</div>
+
+    <div class="astro-actions">
+      <button class="btn">Free chat</button>
+    </div>
+  </div>
+
+</div>
+
+
+
+	
+  <h3 class="astrology-heading">
+  Astrology Insights &amp; Guidance
+</h3>
+<div class="view-all-wrapper">
+  <a href="/blog" class="view-all-blogs">View All Blogs →</a>
+</div>
+</section>
+
+
+  <script>
+    // Button clicks
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        if (!this.classList.contains('date-picker')) {
+          console.log('Button clicked:', this.textContent.trim());
+        }
+      });
+    });
+	  
+	  //REVIEW SECTION
+	  let index = 0;
+const track = document.querySelector(".review-track");
+const slides = document.querySelectorAll(".review-card");
+
+setInterval(() => {
+  index = (index + 1) % slides.length;
+  track.style.transform = `translateX(-${index * 100}%)`;
+}, 4000);
+	  
+	  //BLOG HIGHTLIGHT
+	  document.addEventListener("DOMContentLoaded", function () {
+  const cards = document.querySelectorAll(".fade-in");
+
+  cards.forEach((card, index) => {
+    setTimeout(() => {
+      card.classList.add("show");
+    }, index * 300);
+  });
+});
+	  
+	  /* Optional subtle hover sound / effect hook */
+document.querySelectorAll(".jyotish-card").forEach(card=>{
+  card.addEventListener("mouseenter",()=> {
+    card.style.transitionTimingFunction="cubic-bezier(.34,1.56,.64,1)";
+  });
+});
+	  
+	  /* Smooth reveal animation */
+document.querySelectorAll('.astro-point').forEach((el, i) => {
+  el.style.opacity = 0;
+  el.style.transform = 'translateY(20px)';
+  setTimeout(() => {
+    el.style.transition = 'all 0.6s ease';
+    el.style.opacity = 1;
+    el.style.transform = 'translateY(0)';
+  }, i * 150);
+});
+	  
+	  //******BLOG*******
+   (function () {
+
+  const blogGrid = document.getElementById("blogGrid");
+  const cacheKey = "latestBlogsCache";
+
+  if (!blogGrid) return;
+
+  // 1️⃣ Load from cache instantly (if available)
+  const cached = sessionStorage.getItem(cacheKey);
+  if (cached) {
+    blogGrid.innerHTML = cached;
+    return;
+  }
+
+  // 2️⃣ Fetch from WordPress REST API
+  fetch("/wp-json/wp/v2/posts?per_page=3&_embed", {
+    cache: "no-store"
+  })
+    .then(res => res.json())
+    .then(posts => {
+
+      let html = "";
+
+      posts.forEach(post => {
+
+        const image =
+          post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
+          "https://via.placeholder.com/400x250";
+
+        html += `
+          <div class="blog-card">
+            <img src="${image}" alt="${post.title.rendered}">
+            <div class="blog-content">
+              <h3>${post.title.rendered}</h3>
+              <p>${post.excerpt.rendered.replace(/<[^>]+>/g, '').slice(0,100)}...</p>
+              <a href="${post.link}">Read More →</a>
+            </div>
+          </div>
+        `;
+      });
+
+      blogGrid.innerHTML = html;
+
+      // 3️⃣ Save to session cache
+      sessionStorage.setItem(cacheKey, html);
+    })
+    .catch(err => {
+      blogGrid.innerHTML = "<p>Blogs unavailable</p>";
+      console.error(err);
+    });
+
+})();
+
+ document.querySelectorAll(".zodiac-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          window.location.href = card.dataset.link;
+        });
+
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          card.style.background = `
+      radial-gradient(circle at ${x}px ${y}px, #fbf0e0, #fbf0e0)
+    `;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.background = "#fbf0e0;";
+        });
+      });
+
+      document.querySelectorAll(".zodiac-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          window.location.href = card.dataset.link;
+        });
+      });
+  </script>
+</body>
+</html>
